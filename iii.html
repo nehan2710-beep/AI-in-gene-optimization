@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Gene Optimization using CRISPR-Cas9</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+header{
+background:linear-gradient(135deg,#0066ff,#00c6ff);
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:100%;
+height:150px;
+padding:10px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+background:#0066ff;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#004ecc;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#eef5ff;
+border-radius:10px;
+}
+
+.progress{
+width:100%;
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:green;
+transition:1s;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th,table td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+table th{
+background:#0066ff;
+color:white;
+}
+
+.logBox{
+max-height:300px;
+overflow-y:auto;
+}
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:20px;
+color:#666;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>AI in Gene Optimization using CRISPR-Cas9</h1>
+<p>Interactive Bioengineering Prototype</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Enter Gene Sequence</h2>
+
+<textarea id="geneInput"
+placeholder="Example:
+ATCGATCGGCTAAGCTTAGCGATCGATCG"></textarea>
+
+<button onclick="analyzeGene()">
+Analyze Gene
+</button>
+
+<div class="result" id="output">
+
+Waiting for analysis...
+
+</div>
+</div>
+
+<div class="card">
+<h2>Optimization Score</h2>
+
+<div class="progress">
+<div class="bar" id="scoreBar"></div>
+</div>
+
+<h3 id="scoreText">0%</h3>
+
+</div>
+
+<div class="card">
+<h2>Analysis Log</h2>
+
+<div class="logBox">
+<table id="logTable">
+
+<tr>
+<th>Time</th>
+<th>Gene Length</th>
+<th>Efficiency</th>
+<th>Risk</th>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+AI Gene Optimization using CRISPR-Cas9 Prototype
+</footer>
+
+<script>
+
+function analyzeGene(){
+
+let gene=document.getElementById("geneInput").value.trim().toUpperCase();
+
+if(gene==""){
+alert("Enter Gene Sequence");
+return;
+}
+
+let valid=/^[ATCG]+$/;
+
+if(!valid.test(gene)){
+alert("Only A,T,C,G allowed");
+return;
+}
+
+let length=gene.length;
+
+let gcCount=(gene.match(/[GC]/g)||[]).length;
+
+let gcContent=((gcCount/length)*100).toFixed(2);
+
+let efficiency=Math.min(
+95,
+Math.floor((gcContent*0.7)+(length%30))
+);
+
+let risk=Math.max(
+5,
+100-efficiency
+);
+
+let targetSite=gene.substring(
+Math.floor(length/3),
+Math.floor(length/3)+20
+);
+
+let recommendation="";
+
+if(efficiency>80){
+recommendation="Excellent CRISPR Target";
+}
+else if(efficiency>60){
+recommendation="Good CRISPR Target";
+}
+else{
+recommendation="Needs Optimization";
+}
+
+document.getElementById("output").innerHTML=`
+
+<h3>Analysis Complete</h3>
+
+<p><b>Gene Length:</b> ${length}</p>
+
+<p><b>GC Content:</b> ${gcContent}%</p>
+
+<p><b>Predicted Editing Efficiency:</b> ${efficiency}%</p>
+
+<p><b>Off-Target Risk:</b> ${risk}%</p>
+
+<p><b>Suggested CRISPR Target:</b></p>
+
+<p style="color:blue;font-weight:bold;">
+${targetSite}
+</p>
+
+<p><b>AI Recommendation:</b>
+${recommendation}
+</p>
+
+`;
+
+document.getElementById("scoreBar").style.width=
+efficiency+"%";
+
+document.getElementById("scoreText").innerHTML=
+efficiency+"%";
+
+saveLog(length,efficiency,risk);
+
+}
+
+function saveLog(length,efficiency,risk){
+
+let table=document.getElementById("logTable");
+
+let row=table.insertRow(-1);
+
+row.insertCell(0).innerHTML=
+new Date().toLocaleTimeString();
+
+row.insertCell(1).innerHTML=
+length;
+
+row.insertCell(2).innerHTML=
+efficiency+"%";
+
+row.insertCell(3).innerHTML=
+risk+"%";
+
+}
+
+</script>
+
+</body>
+</html>
